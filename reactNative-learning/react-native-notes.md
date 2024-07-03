@@ -1,0 +1,59 @@
+## Expo provdies OTA: 
+
+Over-the-air (OTA) updates in mobile apps work in a similar way to how websites update automatically. 
+
+1. **Websites**:
+   - When you update a website (by modifying its code, content, or design), those changes are immediately reflected for all users.
+   - Users don't need to do anything special—the next time they visit the website, they see the updated version.
+
+2. **Mobile Apps with OTA Updates**:
+   - When you use OTA updates in a mobile app (such as an app built with Expo), it allows you to deliver updates without requiring users to manually download a new version from an app store.
+   - Here's how it works:
+     - You make changes or improvements to your app (fixing bugs, adding features, etc.).
+     - You create a new build and publish it using Expo.
+     - Users who already have your app installed receive a notification about the update.
+     - The updated version is automatically downloaded and applied the next time they open the app.
+   - Just like websites, users don't need to take any action—the app updates seamlessly.
+
+For major changes (like changing native modules or dependencies), you may still need to submit a new version to the app store. But for smaller updates, OTA updates are a great way to keep your app current! 
+
+in react-native instead of rendering HTML elements,we will renders native mobile components.
+
+
+
+
+<Text> is like <p>
+<View> create a container or box that holds other components
+ uses flexbox layout by default
+
+instead of buttons here <TouchableOpacity>
+
+interactive element that fades in opacity when pressed.
+
+<ActivityIndicator>
+it is used for showing a spinner or loading indicator in your app.
+
+<Flatlist>
+used for rendering a long list of items that need to be scrolled efficiently.
+
+FlatList vs map
+
+for larger lists with smooth scrooling--use FlatList
+
+for smaller lists map function will do the job
+
+
+<ScrollView>
+
+like an magic box that can hold multiple components & views, providing a scrolling container for them.
+
+like
+overflow:scroll in HTML
+
+<SafeAreaView>
+it provides a safe zone to render your app's content witout being convered by the device's hardware features like the notch,home indicator, or status bar.
+
+
+npx create-expo-app@latest -e with-router ./
+
+This command will create a new Expo app using a specific template (with-router) that includes the router pre-configured. This means the app will be set up with the necessary dependencies and configurations for using Expo's router from the start.
