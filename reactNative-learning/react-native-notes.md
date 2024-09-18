@@ -1,8 +1,9 @@
-## Expo provdies OTA: 
+## Expo provdies OTA:
 
-Over-the-air (OTA) updates in mobile apps work in a similar way to how websites update automatically. 
+Over-the-air (OTA) updates in mobile apps work in a similar way to how websites update automatically.
 
 1. **Websites**:
+
    - When you update a website (by modifying its code, content, or design), those changes are immediately reflected for all users.
    - Users don't need to do anything special—the next time they visit the website, they see the updated version.
 
@@ -15,16 +16,13 @@ Over-the-air (OTA) updates in mobile apps work in a similar way to how websites 
      - The updated version is automatically downloaded and applied the next time they open the app.
    - Just like websites, users don't need to take any action—the app updates seamlessly.
 
-For major changes (like changing native modules or dependencies), you may still need to submit a new version to the app store. But for smaller updates, OTA updates are a great way to keep your app current! 
+For major changes (like changing native modules or dependencies), you may still need to submit a new version to the app store. But for smaller updates, OTA updates are a great way to keep your app current!
 
 in react-native instead of rendering HTML elements,we will renders native mobile components.
 
-
-
-
 <Text> is like <p>
 <View> create a container or box that holds other components
- uses flexbox layout by default
+-uses flexbox layout by default
 
 instead of buttons here <TouchableOpacity>
 
@@ -42,7 +40,6 @@ for larger lists with smooth scrooling--use FlatList
 
 for smaller lists map function will do the job
 
-
 <ScrollView>
 
 like an magic box that can hold multiple components & views, providing a scrolling container for them.
@@ -53,7 +50,15 @@ overflow:scroll in HTML
 <SafeAreaView>
 it provides a safe zone to render your app's content witout being convered by the device's hardware features like the notch,home indicator, or status bar.
 
+### installtion
 
-npx create-expo-app@latest -e with-router ./
+goto--
+https://docs.expo.dev/router/installation/
 
-This command will create a new Expo app using a specific template (with-router) that includes the router pre-configured. This means the app will be set up with the necessary dependencies and configurations for using Expo's router from the start.
+then run-- npx create-expo-app@latest
+start-- npx expo start --clear
+
+app dir-- contain main page/screen coponents
+assets dir-- cotain static assets
+components dir--contain reusable react native components
+hooks dir-- contain react-native hooks
