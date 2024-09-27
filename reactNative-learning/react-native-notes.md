@@ -86,3 +86,19 @@ alignItems: "center",
 //while using classname, get rid of that red line
 create app.d.ts in the root of your project file and paste this--
 /// <reference types="nativewind/types" />;
+
+
+//with nativewind--
+export default function HomeScreen() {
+  return (
+    <View className="flex-1 justify-center items-center">
+      <Text>hello react native</Text>
+    </View>
+  );
+}
+
+### _layout.tsx file
+naming convention is imp here
+can add _layout.tsx within any folder which existed in app/ & root of app folder
+we can put shared elementes that will be displayed/persised between page transitions.
+<Slot />--children for that specific route,
