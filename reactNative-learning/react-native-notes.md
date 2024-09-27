@@ -62,3 +62,27 @@ app dir-- contain main page/screen coponents
 assets dir-- cotain static assets
 components dir--contain reusable react native components
 hooks dir-- contain react-native hooks
+
+//basic styntax---with styles
+
+import { StyleSheet, View, Text } from "react-native";
+
+export default function HomeScreen() {
+return (
+<View style={styles.container}>
+<Text>hello react native</Text>
+</View>
+);
+}
+
+const styles = StyleSheet.create({
+container: {
+flex: 1,
+justifyContent: "center",
+alignItems: "center",
+},
+});
+
+//while using classname, get rid of that red line
+create app.d.ts in the root of your project file and paste this--
+/// <reference types="nativewind/types" />;
