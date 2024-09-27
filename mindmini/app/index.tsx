@@ -6,8 +6,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import beachImage from "../assets/meditation-images/beach.webp";
 import CustomButton from "@/components/CustomButton";
+import { useRouter } from "expo-router";
 
 const App = () => {
+  const router = useRouter();
   return (
     <View className="flex-1">
       <ImageBackground
@@ -30,7 +32,7 @@ const App = () => {
             </View>
             <View>
               <CustomButton
-                onPress={() => console.log("tapped!!")}
+                onPress={() => router.push("/test")}
                 title="Get Started"
               />
             </View>
