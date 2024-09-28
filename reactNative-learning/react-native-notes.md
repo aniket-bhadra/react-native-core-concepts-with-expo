@@ -112,9 +112,14 @@ When you create `_layout.js` in the root of your app folder, you take control fr
 
 If you create another `_layout.js` in a subfolder, it will override the root layout for just that folder and its routes. This gives you more control over the design and layout for specific sections.
 
-In summary, the difference between **Next.js** and **React Native with expo-router** is that Next.js doesn’t have a fallback layout—if you delete `layout.js`, the website crashes. But in React Native, deleting `_layout.js` doesn’t stop the app; it continues with a basic default layout provided by the system. Otherwise, the routing structure is similar in both.
+### summary
 
-### If I put SafeAreaProvider or a context provider in the root layout in both Next.js and React Native, and I create another layout.js in a subfolder, do I need to include them again in that layout.js?
+The key difference between **Next.js** and **React Native with expo-router** is how they handle layouts. In Next.js, if you delete `layout.js`, the app will crash because there is no fallback layout. However, in React Native, deleting `_layout.tsx` won’t break the app; the system provides a default layout, allowing the app to continue running. 
 
-In both **React Native (expo-router)** and **Next.js**, creating a new `_layout.tsx` or `layout.js` in a subfolder overrides the root layout for that folder’s routes. Content like `<Text>Hello</Text>` won’t be inherited from the root layout. However, higher-level providers, such as **SafeAreaProvider** in React Native or a context provider in Next.js, remain active and are inherited in the subfolder unless they are explicitly replaced or removed.
-High-level provider: High-level providers wrap a large part of the app’s component tree, allowing shared data (like global state or safe area adjustments) to persist unless overridden.
+In React Native, when you create a new `_layout.tsx` in a subfolder, it extends the root layout rather than fully replacing it. Anything outside the `<Slot>` in the root layout (like `<Text>Hello</Text>`) will still appear in every subfolder’s layout because the subfolder only extends the root layout. 
+
+In contrast, in **Next.js**, creating a `layout.js` in a subfolder replaces the root layout entirely for that folder's routes. This means components like `<p>Hello</p>` or `<Navbar />` in the root layout will no longer appear in routes where a subfolder has its own layout.js, However, if a subfolder doesn’t have its own `layout.js`, the root layout will still be used, and components like `<p>` and `<Navbar />` from the root layout will be displayed in all routes.
+
+In both **React Native** and **Next.js**, high-level providers (like `SafeAreaProvider` in React Native or context providers in Next.js) are inherited by subfolders unless explicitly removed or replaced. Even if the subfolder has its own `layout.js`, you don’t need to re-add high-level providers in the subfolder’s layout—they are automatically inherited unless you override them. This ensures that context values from the root layout are available in subfolder routes unless a new provider is added in that subfolder to replace them.
+
+High-level providers are components that wrap a large part of the component tree and allow data sharing, such as global state or safe area adjustments. In the end, they are simply components themselves that manage shared data across multiple parts of the app.
