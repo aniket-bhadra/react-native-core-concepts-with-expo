@@ -7,7 +7,6 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Text>hello</Text>
       <Slot />
     </SafeAreaProvider>
   );

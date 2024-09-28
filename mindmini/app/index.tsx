@@ -30,7 +30,7 @@ const App = () => {
             </View>
             <View>
               <CustomButton
-                onPress={() => router.push("/product/product")}
+                onPress={() => router.push("/nature-meditate")}
                 title="Get Started"
               />
             </View>

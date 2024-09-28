@@ -32,7 +32,7 @@ interactive element that fades in opacity when pressed.
 it is used for showing a spinner or loading indicator in your app.
 
 <Flatlist>
-used for rendering a long list of items that need to be scrolled efficiently.
+used for rendering a long list of items (vertically/horizontally) that need to be scrolled efficiently.
 
 FlatList vs map
 
@@ -87,22 +87,21 @@ alignItems: "center",
 create app.d.ts in the root of your project file and paste this--
 /// <reference types="nativewind/types" />;
 
-
 //with nativewind--
 export default function HomeScreen() {
-  return (
-    <View className="flex-1 justify-center items-center">
-      <Text>hello react native</Text>
-    </View>
-  );
+return (
+<View className="flex-1 justify-center items-center">
+<Text>hello react native</Text>
+</View>
+);
 }
 
-### _layout.tsx file
+### \_layout.tsx file
+
 naming convention is imp here
-can add _layout.tsx within any folder which existed in app/ & root of app folder
+can add \_layout.tsx within any folder which existed in app/ & root of app folder
 we can put shared elementes that will be displayed/persised between page transitions.
 <Slot />--children for that specific route,
-
 
 In **Next.js**, the `layout.js` file in the root folder is responsible for rendering all routes. If you delete this file, the app crashes because Next.js doesn’t come with a default layout—it relies entirely on the `layout.js` file for everything.
 
@@ -114,9 +113,9 @@ If you create another `_layout.js` in a subfolder, it will override the root lay
 
 ### summary
 
-The key difference between **Next.js** and **React Native with expo-router** is how they handle layouts. In Next.js, if you delete `layout.js`, the app will crash because there is no fallback layout. However, in React Native, deleting `_layout.tsx` won’t break the app; the system provides a default layout, allowing the app to continue running. 
+The key difference between **Next.js** and **React Native with expo-router** is how they handle layouts. In Next.js, if you delete `layout.js`, the app will crash because there is no fallback layout. However, in React Native, deleting `_layout.tsx` won’t break the app; the system provides a default layout, allowing the app to continue running.
 
-In React Native, when you create a new `_layout.tsx` in a subfolder, it extends the root layout rather than fully replacing it. Anything outside the `<Slot>` in the root layout (like `<Text>Hello</Text>`) will still appear in every subfolder’s layout because the subfolder only extends the root layout. 
+In React Native, when you create a new `_layout.tsx` in a subfolder, it extends the root layout rather than fully replacing it. Anything outside the `<Slot>` in the root layout (like `<Text>Hello</Text>`) will still appear in every subfolder’s layout because the subfolder only extends the root layout.
 
 In contrast, in **Next.js**, creating a `layout.js` in a subfolder replaces the root layout entirely for that folder's routes. This means components like `<p>Hello</p>` or `<Navbar />` in the root layout will no longer appear in routes where a subfolder has its own layout.js, However, if a subfolder doesn’t have its own `layout.js`, the root layout will still be used, and components like `<p>` and `<Navbar />` from the root layout will be displayed in all routes.
 
