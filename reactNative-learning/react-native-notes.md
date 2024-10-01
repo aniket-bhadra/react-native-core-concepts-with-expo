@@ -232,3 +232,15 @@ if Link is wrapping an complex component structures/tree then asChild should be 
   <Link href={`/affirmation/${item.id}`}>
       affirmation
    </Link>
+
+
+
+### nesting layout
+Content from the root app/_layout.tsx will appear across all nested screens (e.g., affirmations).
+Content from tabs/_layout.tsx will also appear within all screens inside the tabs folder.
+Content in affirmations/_layout.tsx will only show in the affirmations screens.
+
+So, if you put <Text>Hello app</Text> in the root and <Text>Hello tabs</Text> in the tabs layout, both will show in the affirmations screen along with anything from affirmations/_layout.tsx.
+
+### Tabs.Screen
+Ideally, in the `Tabs.Screen` name attribute, the full folder/file structure should be provided. However, if a folder has a `_layout.tsx` that uses `Stack` to manage its screens, then just specifying the folder name will work. Even if the `affirmations` folder has multiple screens, putting only the folder name will display each screen separately in the tabs. But if there is no `_layout.tsx` for that folder, you need to provide the full screen path for each screen in the `Tabs.Screen` from the parent `_layout.tsx` where the tabs are defined.
