@@ -6,14 +6,16 @@ import { StatusBar } from "expo-status-bar";
 import { MEDITATION_DATA } from "@/constants/MeditationData";
 import MEDITATION_IMAGES from "@/constants/meditation-images";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 
 const NatureMeditate = () => {
+  const router = useRouter();
   return (
     <View className="flex-1">
       <AppGradient colors={["#161b2e", "#0a4d4a", "#766e67"]}>
         <View className="mb-6">
           <Text className="text-gray-200 mb-3 font-bold text-4xl text-left">
-          Welcome, Explorer!
+            Welcome, Explorer!
           </Text>
           <Text className="text-indigo-100 text-xl font-medium">
             Start your meditation practice today
@@ -23,11 +25,13 @@ const NatureMeditate = () => {
           <FlatList
             className="mb-2"
             data={MEDITATION_DATA}
+            // contentContainerStyle={{ paddingBottom: 20 }}
             keyExtractor={(item) => item.id.toString()}
             showsVerticalScrollIndicator={false}
+            ListFooterComponent={<View style={{ height: 80 }} />}
             renderItem={({ item }) => (
               <Pressable
-                onPress={() => console.log("pressed!!!")}
+                onPress={() => router.push("meditate/techniques")}
                 className="h-48 my-3 rounded-md overflow-hidden"
               >
                 <ImageBackground

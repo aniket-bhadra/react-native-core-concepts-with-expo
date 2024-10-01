@@ -139,25 +139,106 @@ In **Next.js**, on the other hand, if you don’t explicitly include `{children}
  The added footer space allows the scrollbar to accommodate the last item, ensuring it’s visible when scrolling. 
 
 
+### Slot vs. Stack
+
+In React Native with `expo-router`, there are two ways to define navigation: **Slot** and **Stack**. Both render content based on the active route, but the key difference is how they handle persistent UI during screen transitions.
+
+
+1. **Slot**: 
+   - Replaces the entire content of the screen when navigating between routes.
+   - Doesn't persist any UI across screen transitions unless manually configured. For example, elements like headers or navigation bars won’t persist between screen transitions.
+   - Slot is ideal for single-screen rendering and shouldn't be used when you need persistent UI elements like headers across different screens.
+   - If `Slot` is not explicitly defined in your layout, React Native implicitly adds it at the end of your component.
+
+2. **Stack**:
+   - Renders content based on the active route but only replaces a part of the UI during transitions.
+   - Headers, navigation bars, or other UI elements can persist across screens. This is controlled by the `options` object you pass in `Stack.Screen`.
+   - Stack allows for more complex transitions while keeping parts of the UI (like headers or tabs) consistent across screens. The screen content changes, but the persistent elements do not.
+   keeps track of the navigation state. This means when you navigate to a new screen (like from "Home" to "Technique"), the header can persist, and users can go back to the previous screen without losing the previous state.
+   - **How Stack Determines Persistence**:
+     - **Options**: Whatever you pass in the `options` object (such as headers, titles, etc.) will persist.
+     - **Tabs**: The tab bar persists because it’s defined in a layout file like `_layout.tsx`, outside the stack. It stays visible across screens under the same route group.
+
+### How Tabs and Stack Work Together:
+
+When you use **Stack** in a project with **Tabs**:
+- The **tab bar** persists globally across all screens because it’s part of the layout (defined in `_layout.tsx`).
+- Inside each tab, Stack manages the screen transitions (e.g., Meditate Home → Techniques). The tab bar remains visible during transitions, but only the screen content changes.
+- **Slot** can also render the tab bar in every screen if it’s inside `_layout.tsx` because everything in `_layout.tsx` will be shared across all screens within that folder, even though Slot itself doesn’t manage persistent UI. However, Slot should not be used here because it will replace everything, including important navigation elements like headers.
+
+
+### When Using Slot in Tabs Layout:
+
+In a **tabs** folder with a `_layout.tsx` file:
+- Ideally, you should explicitly add `Slot` to control where child screens are rendered. Even if you don’t add it, React Native will implicitly add the `Slot` at the end of the component.
+- **If you use Stack**, you don’t need to add anything in `_layout.tsx` for handling transitions. Stack will automatically manage which route is active and what part of the UI is rendered or persisted.
+
+
+Route Groups and Automatic Screen Addition:
+Route Groups:
+
+When you use a route group (like a folder called (tabs)), all screens inside that folder are automatically added to the navigation. This eliminates the need to manually define every screen inside that group in the Stack configuration.
+If you don’t use a route group, you must manually add each screen to the Stack.
+Adding Screens:
+
+In a Stack, you normally need to define each screen's path (e.g., product/headphone), but route groups simplify this by automatically adding all screens in a folder.
+
+
+React Native Navigation: Slot vs Stack, Tabs, and Route Groups
+In React Native, there are two key ways to define navigation:
+
+Slot:
+
+Slot completely replaces the screen’s content when navigating between routes, meaning no part of the previous screen persists during transitions.
+It doesn’t keep any navigation states or UI elements like headers or tab bars unless you manually include them in every component.
+Slot is best for cases where each screen should have independent UI without any shared components, making it ideal for single-screen rendering.
+Stack:
+
+Stack allows partial UI persistence during screen transitions. You can define headers, navigation bars, or other elements to persist across screens using the options object inside each Stack.Screen.
+Unlike Slot, Stack keeps track of the navigation state and ensures smooth transitions by keeping certain parts of the UI (like headers or tabs) persistent while only changing the view content.
+Stack is ideal for apps that need consistent navigation elements (e.g., headers or footers) during screen transitions.
+Stack and Tabs Interaction:
+When you combine Stack and Tabs, things work as follows:
+
+Tab Bar Persistence: The tab bar persists across all screens because it is defined outside of the stack, usually in the _layout.tsx file. This means the tab bar will be visible regardless of which tab’s route is active.
+
+Stack Within Tabs:
+
+If you navigate within a tab (e.g., from “Meditate Home” to “Meditation Techniques”), Stack handles the transitions between those screens, while the tab bar remains visible since it is defined globally.
+Stack ensures headers or other UI elements persist between transitions inside a tab, while Slot would replace all the content—including the header or navigation bar—between screens.
+
+
+_layout.tsx and Slot/Stack Behavior:
+In the _layout.tsx file, if you’re using Slot, it’s generally recommended to explicitly include the <Slot /> component. React Native may still implicitly render children without it, but to follow best practices, it's ideal to place <Slot /> at the appropriate place in the file (usually at the end).
+
+With Stack, there’s no need to include anything like <Slot /> in _layout.tsx. The Stack automatically handles screen transitions based on the active route without requiring manual content placement.
 
 
 
 
+## Summary
+### General Notes:
+1. **Next.js** has strict file-based routing, meaning pages depend on their file location in the folder structure. In **React Native**, navigation is more flexible because you can define screens manually, not strictly based on file location.
+3. A **Stack** is a container that holds multiple screens. You define the possible screens in the stack, and the route controls which screen is displayed. The order of screens defined in a stack doesn’t affect which screen is shown—this is determined by the active route.
+
+Slot:
+Replaces the entire screen’s content.
+Doesn’t  keep any navigation states or persist shared UI components.
+Good for single-screen rendering.
+
+Stack:
+Keeps parts of the UI (like headers or tab bars) persistent between screens.
+Uses options in Stack.Screen to configure persistent elements.
 
 
+Tabs:
+- The tab bar persists globally across all screens because it is usually defined in `_layout.tsx`. This is why, whether you use **Slot** or **Stack**, the tabs are still displayed. The tab bar is defined outside of the individual component code in the layout file.
 
+### Route Groups:
+- **Route Groups** simplify navigation by automatically adding all screens in a folder to the stack.
+- Without route groups, each screen must be manually defined in the stack configuration.(folder + file name) like product/headphone. You can't just write the folder name alone.
 
+- While using **Slot**, it's ideal to explicitly include the `<Slot />` inside `_layout.tsx` for better readability. However, if you don’t add it, React Native will implicitly place the `<Slot />` at the end of the layout by default.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+- When using **Stack**, there's no need to include `<Slot />` in `_layout.tsx`, as the Stack automatically handles screen transitions based on the active route.
+- Stack doesn't require manual content placement in `_layout.tsx` since it manages navigation state internally.
