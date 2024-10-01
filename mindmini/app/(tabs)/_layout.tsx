@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 import React from "react";
-import { Tabs, Slot } from "expo-router";
+import { Tabs } from "expo-router";
 import Colors from "@/constants/Colors";
 import { MaterialCommunityIcons, Entypo } from "@expo/vector-icons";
 
@@ -12,7 +12,6 @@ const TabsLayout = () => {
         tabBarActiveTintColor: Colors.primary,
       }}
     >
-      <Slot />
       <Tabs.Screen
         name="nature-meditate"
         options={{
