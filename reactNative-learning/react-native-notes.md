@@ -242,3 +242,8 @@ Tabs:
 
 - When using **Stack**, there's no need to include `<Slot />` in `_layout.tsx`, as the Stack automatically handles screen transitions based on the active route.
 - Stack doesn't require manual content placement in `_layout.tsx` since it manages navigation state internally.
+
+
+#### tabs with stack and slot
+Ideally, when using Tabs, it’s best to pair it with a Stack because Stack manages the navigation state, while Slot simply replaces the entire content. but if you used Slot,In this case, Slot should only be used inside the Tabs component so that Tabs can handle both the tab bar and the content internally. Changing the Slot position won’t affect the UI because Tabs already manage the UI internally.
+

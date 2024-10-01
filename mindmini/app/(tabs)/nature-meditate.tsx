@@ -25,13 +25,12 @@ const NatureMeditate = () => {
           <FlatList
             className="mb-2"
             data={MEDITATION_DATA}
-            // contentContainerStyle={{ paddingBottom: 20 }}
             keyExtractor={(item) => item.id.toString()}
             showsVerticalScrollIndicator={false}
             ListFooterComponent={<View style={{ height: 80 }} />}
             renderItem={({ item }) => (
               <Pressable
-                onPress={() => router.push("meditate/techniques")}
+                onPress={() => router.push("nature-meditate")}
                 className="h-48 my-3 rounded-md overflow-hidden"
               >
                 <ImageBackground

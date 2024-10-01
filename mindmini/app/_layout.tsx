@@ -7,11 +7,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        {/* <Stack.Screen name="meditate/techniques" options={{ headerShown: false }} /> */}
-      </Stack>
+      <Slot />
     </SafeAreaProvider>
   );
 }
