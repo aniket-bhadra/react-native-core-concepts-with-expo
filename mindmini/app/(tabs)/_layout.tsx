@@ -26,7 +26,7 @@ const TabsLayout = () => {
         }}
       />
       <Tabs.Screen
-        name="affirmation"
+        name="affirmations/index"
         options={{
           tabBarLabel: "Affirmations",
           tabBarIcon: ({ color }) => (
