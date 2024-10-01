@@ -247,3 +247,7 @@ Tabs:
 #### tabs with stack and slot
 Ideally, when using Tabs, it’s best to pair it with a Stack because Stack manages the navigation state, while Slot simply replaces the entire content. but if you used Slot,In this case, Slot should only be used inside the Tabs component so that Tabs can handle both the tab bar and the content internally. Changing the Slot position won’t affect the UI because Tabs already manage the UI internally.
 
+
+### react native internal working
+React Native simplifies mobile development by managing internal behaviors like layout and navigation, which limits developer control compared to web development.Unlike web development, where developers have more granular control over every aspect of the app, React Native abstracts away some of that complexity.
+This internal handling optimizes performance but can be restrictive for developers used to full control in web environments.
