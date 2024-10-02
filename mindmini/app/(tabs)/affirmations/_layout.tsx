@@ -3,7 +3,12 @@ import React from "react";
 import { Stack, Slot } from "expo-router";
 
 const AffirmationLayout = () => {
-  return <Slot />;
+  return (
+    <Stack>
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="[itemId]" options={{ headerShown: false }} />
+    </Stack>
+  );
 };
 
 export default AffirmationLayout;
