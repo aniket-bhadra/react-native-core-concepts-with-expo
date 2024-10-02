@@ -244,3 +244,7 @@ So, if you put <Text>Hello app</Text> in the root and <Text>Hello tabs</Text> in
 
 ### Tabs.Screen
 Ideally, in the `Tabs.Screen` name attribute, the full folder/file structure should be provided. However, if a folder has a `_layout.tsx` that uses `Stack` to manage its screens, then just specifying the folder name will work. Even if the `affirmations` folder has multiple screens, putting only the folder name will display each screen separately in the tabs. But if there is no `_layout.tsx` for that folder, you need to provide the full screen path for each screen in the `Tabs.Screen` from the parent `_layout.tsx` where the tabs are defined.
+
+
+### dynamic route 
+you don't need to manually add a dynamic route like `[UserId].tsx` to the `Stack`. It gets included automatically by the routing system.

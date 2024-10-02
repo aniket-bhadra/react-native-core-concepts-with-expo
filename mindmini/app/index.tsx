@@ -34,8 +34,8 @@ const App = () => {
                 title="Get Started"
               />
             </View>
-            <StatusBar style="light" />
           </SafeAreaView>
+            <StatusBar style="light" />
         </AppGradient>
       </ImageBackground>
     </View>
