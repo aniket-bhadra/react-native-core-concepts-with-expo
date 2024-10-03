@@ -253,3 +253,9 @@ you don't need to manually add a dynamic route like `[UserId].tsx` to the `Stack
 When using a Stack, the name attribute should include the folder or file name for each screen. However, if there's a route group (like (tabs)), simply adding the folder name in the name attribute automatically includes all the files inside that folder.
 
 If a folder's _layout.tsx file uses Tabs and Tabs.Screen to display tabs, then any component file you create inside that folder will automatically be added as a tab by React Native. Even if you create a subfolder within that folder, any component files in that subfolder will also be added as tabs automatically. However, if the subfolder contains its own _layout.tsx file using a Stack, only one component will be added as a tab automatically. Other components won't be added unless you explicitly define new tabs for them.
+
+
+### splash screen
+1. By default, the splash screen auto-hides after a set duration.
+2. Using `SplashScreen.preventAutoHideAsync()` stops it from hiding automatically.
+3. Then, when you're ready (after loading resources, etc.), you call `SplashScreen.hideAsync()` to manually hide the splash screen.
