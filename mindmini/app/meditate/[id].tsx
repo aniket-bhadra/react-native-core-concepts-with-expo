@@ -8,7 +8,7 @@ import CustomButton from "@/components/CustomButton";
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
-  const [secondsRemaining, setSecondsRemaining] = useState<number>(65);
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(10);
   const [isMeditating, setIsMeditating] = useState<boolean>(false);
 
   useEffect(() => {
@@ -52,7 +52,7 @@ const Meditate = () => {
 
           <View className="flex-1 justify-center">
             <View className="mx-auto bg-neutral-200 rounded-full w-44 h-44 justify-center items-center">
-              <Text className="text-4xl text-blue-800">
+              <Text className="text-4xl text-blue-800 font-rmono">
                 {formattedTimeMinutes}:{formattedTimeSeconds}
               </Text>
             </View>
