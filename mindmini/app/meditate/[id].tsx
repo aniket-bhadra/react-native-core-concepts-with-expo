@@ -8,7 +8,7 @@ import CustomButton from "@/components/CustomButton";
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
-  const [secondsRemaining, setSecondsRemaining] = useState<number>(10);
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(65);
   const [isMeditating, setIsMeditating] = useState<boolean>(false);
 
   useEffect(() => {
@@ -28,6 +28,13 @@ const Meditate = () => {
     };
   }, [secondsRemaining, isMeditating]);
 
+  //format the time left to ensure two digits are displayed
+  const formattedTimeMinutes = String(
+    Math.floor(secondsRemaining / 60)
+  ).padStart(2, "0");
+  const formattedTimeSeconds = String(
+    Math.floor(secondsRemaining % 60)
+  ).padStart(2, "0");
   return (
     <View className="flex-1">
       <ImageBackground
@@ -46,7 +53,7 @@ const Meditate = () => {
           <View className="flex-1 justify-center">
             <View className="mx-auto bg-neutral-200 rounded-full w-44 h-44 justify-center items-center">
               <Text className="text-4xl text-blue-800">
-                00:{secondsRemaining}
+                {formattedTimeMinutes}:{formattedTimeSeconds}
               </Text>
             </View>
           </View>
