@@ -30,7 +30,7 @@ const NatureMeditate = () => {
             ListFooterComponent={<View style={{ height: 80 }} />}
             renderItem={({ item }) => (
               <Pressable
-                onPress={() => router.push("nature-meditate")}
+                onPress={() => router.push(`/meditate/${item.id}`)}
                 className="h-48 my-3 rounded-md overflow-hidden"
               >
                 <ImageBackground
