@@ -7,8 +7,10 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import CustomButton from "@/components/CustomButton";
 import { Audio } from "expo-av";
 import { MEDITATION_DATA, AUDIO_FILES } from "@/constants/MeditationData";
-import AdjustMeditationDuration from "../(modal)/adjust-meditation-duration";
+import AdjustMeditationDuration from "../modal/adjust-meditation-duration";
 import { TimerContext } from "@/context/TimerContext";
+
+let backM: number = 0;
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
@@ -42,10 +44,19 @@ const Meditate = () => {
 
     await toggleSound();
   };
+  useEffect(() => {
+    return () => {
+      console.log("first useEffect");
+      backM = 10;
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
+      if (backM !== 10) return;
+
       setDuration(10);
+      console.log("2nd useEFFect");
       audioSound?.unloadAsync();
     };
   }, [audioSound]);
@@ -94,7 +105,7 @@ const Meditate = () => {
         <AppGradient colors={["transparent", "rgba(0,0,0,0.8)"]}>
           <Pressable
             onPress={() => router.back()}
-            className="absolute top-16 left-16 z-10"
+            className="absolute top-16 left-7 z-10"
           >
             <AntDesign name="leftcircleo" size={50} color="white" />
           </Pressable>

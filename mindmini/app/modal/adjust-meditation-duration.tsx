@@ -6,7 +6,12 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import CustomButton from "@/components/CustomButton";
 import { TimerContext } from "@/context/TimerContext";
 
-const AdjustMeditationDuration = ({ isVisible, onClose }: any) => {
+interface ModalProps {
+  isVisible: boolean;
+  onClose: () => void;
+}
+
+const AdjustMeditationDuration = ({ isVisible, onClose }: ModalProps) => {
   const { setDuration } = useContext(TimerContext);
   const handlePress = (duration: number) => {
     setDuration(duration);

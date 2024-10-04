@@ -32,11 +32,8 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="meditate/[id]" options={{ headerShown: false }} />
           <Stack.Screen
-            name="(modal)/adjust-meditation-duration"
-            options={() => ({
-              headerShown: false,
-              presentation: "modal",
-            })}
+            name="modal/adjust-meditation-duration"
+            options={{ headerShown: false }}
           />
         </Stack>
       </TimerProvider>
