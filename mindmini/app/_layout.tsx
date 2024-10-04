@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { Text } from "react-native";
 import { useFonts } from "expo-font";
 import { useEffect } from "react";
+import TimerProvider from "@/context/TimerContext";
 
 //this will prevent the splash screen from auto hiding until loading all the font assets
 SplashScreen.preventAutoHideAsync();
@@ -25,18 +26,20 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="meditate/[id]" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="(modal)/adjust-meditation-duration"
-          options={() => ({
-            headerShown: false,
-            presentation: "modal",
-          })}
-        />
-      </Stack>
+      <TimerProvider>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="meditate/[id]" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="(modal)/adjust-meditation-duration"
+            options={() => ({
+              headerShown: false,
+              presentation: "modal",
+            })}
+          />
+        </Stack>
+      </TimerProvider>
     </SafeAreaProvider>
   );
 }

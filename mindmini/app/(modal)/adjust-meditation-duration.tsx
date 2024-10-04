@@ -1,12 +1,15 @@
 import { View, Text } from "react-native";
-import React from "react";
+import React, { useContext } from "react";
 import AppGradient from "@/components/AppGradient";
 import Modal from "react-native-modal";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import CustomButton from "@/components/CustomButton";
+import { TimerContext } from "@/context/TimerContext";
 
 const AdjustMeditationDuration = ({ isVisible, onClose }: any) => {
+  const { setDuration } = useContext(TimerContext);
   const handlePress = (duration: number) => {
+    setDuration(duration);
     onClose();
   };
   return (

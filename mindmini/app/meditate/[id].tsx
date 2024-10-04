@@ -1,5 +1,5 @@
 import { View, Text, ImageBackground, Pressable } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import MEDITATION_IMAGES from "@/constants/meditation-images";
 import AppGradient from "@/components/AppGradient";
 import { router, useLocalSearchParams } from "expo-router";
@@ -8,10 +8,12 @@ import CustomButton from "@/components/CustomButton";
 import { Audio } from "expo-av";
 import { MEDITATION_DATA, AUDIO_FILES } from "@/constants/MeditationData";
 import AdjustMeditationDuration from "../(modal)/adjust-meditation-duration";
+import { TimerContext } from "@/context/TimerContext";
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
-  const [secondsRemaining, setSecondsRemaining] = useState<number>(10);
+  // const [secondsRemaining, setDuration] = useState<number>(10);
+  const { duration: secondsRemaining, setDuration } = useContext(TimerContext);
   const [isMeditating, setIsMeditating] = useState<boolean>(false);
   const [audioSound, setAudioSound] = useState<Audio.Sound>();
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -27,7 +29,7 @@ const Meditate = () => {
     }
 
     timerId = setTimeout(() => {
-      setSecondsRemaining((prevState) => prevState - 1);
+      setDuration((prevState) => prevState - 1);
     }, 1000);
     return () => {
       clearTimeout(timerId);
@@ -35,7 +37,7 @@ const Meditate = () => {
   }, [secondsRemaining, isMeditating]);
 
   const toggleMeditationSessionStatus = async () => {
-    if (secondsRemaining === 0) setSecondsRemaining(10);
+    if (secondsRemaining === 0) setDuration(10);
     setIsMeditating((prevState) => !prevState);
 
     await toggleSound();
@@ -109,16 +111,16 @@ const Meditate = () => {
               onPress={handleAdjustDuration}
             />
             <CustomButton
-              title="Start Meditation"
+              title={isMeditating ? "Stop" : "Start Meditation"}
               onPress={toggleMeditationSessionStatus}
               containerStyles="mt-4"
             />
           </View>
-          <AdjustMeditationDuration
-            isVisible={isModalVisible}
-            onClose={() => setIsModalVisible(false)}
-          />
         </AppGradient>
+        <AdjustMeditationDuration
+          isVisible={isModalVisible}
+          onClose={() => setIsModalVisible(false)}
+        />
       </ImageBackground>
     </View>
   );
