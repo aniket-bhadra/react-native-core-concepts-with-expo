@@ -7,6 +7,7 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import CustomButton from "@/components/CustomButton";
 import { Audio } from "expo-av";
 import { MEDITATION_DATA, AUDIO_FILES } from "@/constants/MeditationData";
+import AdjustMeditationDuration from "../(modal)/adjust-meditation-duration";
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
@@ -14,6 +15,7 @@ const Meditate = () => {
   const [isMeditating, setIsMeditating] = useState<boolean>(false);
   const [audioSound, setAudioSound] = useState<Audio.Sound>();
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(false);
 
   useEffect(() => {
     let timerId: NodeJS.Timeout;
@@ -27,7 +29,9 @@ const Meditate = () => {
     timerId = setTimeout(() => {
       setSecondsRemaining((prevState) => prevState - 1);
     }, 1000);
-
+    return () => {
+      clearTimeout(timerId);
+    };
   }, [secondsRemaining, isMeditating]);
 
   const toggleMeditationSessionStatus = async () => {
@@ -56,6 +60,11 @@ const Meditate = () => {
     }
   };
 
+  const handleAdjustDuration = () => {
+    if (isMeditating) toggleMeditationSessionStatus();
+
+    setIsModalVisible(true);
+  };
   const initializeSound = async () => {
     const audioFileName = MEDITATION_DATA[Number(id) - 1].audio;
 
@@ -96,10 +105,19 @@ const Meditate = () => {
           </View>
           <View className="mb-5">
             <CustomButton
+              title="Adjust duration"
+              onPress={handleAdjustDuration}
+            />
+            <CustomButton
               title="Start Meditation"
               onPress={toggleMeditationSessionStatus}
+              containerStyles="mt-4"
             />
           </View>
+          <AdjustMeditationDuration
+            isVisible={isModalVisible}
+            onClose={() => setIsModalVisible(false)}
+          />
         </AppGradient>
       </ImageBackground>
     </View>
