@@ -62,17 +62,14 @@ const Meditate = () => {
   };
   const toggleSound = async () => {
     const sound = audioSound ? audioSound : await initializeSound();
-    console.log("inside togglsound");
 
     const status = await sound?.getStatusAsync();
 
     if (status?.isLoaded && !isPlayingAudio) {
       await sound.playAsync();
-      console.log("inside playing");
       setIsPlayingAudio(true);
     } else {
       await sound.pauseAsync();
-      console.log("insdie pausing");
       setIsPlayingAudio(false);
     }
   };
