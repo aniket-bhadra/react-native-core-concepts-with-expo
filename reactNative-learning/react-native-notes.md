@@ -259,3 +259,11 @@ If a folder's _layout.tsx file uses Tabs and Tabs.Screen to display tabs, then a
 1. By default, the splash screen auto-hides after a set duration.
 2. Using `SplashScreen.preventAutoHideAsync()` stops it from hiding automatically.
 3. Then, when you're ready (after loading resources, etc.), you call `SplashScreen.hideAsync()` to manually hide the splash screen.
+
+### require() vs import
+in React Native:
+Use require for audio, video, fonts, and other assets whose paths might need to be dynamically loaded at runtime.
+Images can be imported normally using import.
+
+### handling Audio
+The code with `Audio.Sound.createAsync` only **loads** the audio and creates a `sound` object with methods like `playAsync`. It **does not play** the audio; to do that, you need to call `sound.playAsync()`.
