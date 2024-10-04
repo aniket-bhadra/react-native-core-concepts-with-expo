@@ -27,9 +27,7 @@ const Meditate = () => {
     timerId = setTimeout(() => {
       setSecondsRemaining((prevState) => prevState - 1);
     }, 1000);
-    return () => {
-      clearTimeout(timerId);
-    };
+
   }, [secondsRemaining, isMeditating]);
 
   const toggleMeditationSessionStatus = async () => {

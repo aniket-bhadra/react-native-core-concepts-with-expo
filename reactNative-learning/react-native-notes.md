@@ -267,3 +267,14 @@ Images can be imported normally using import.
 
 ### handling Audio
 The code with `Audio.Sound.createAsync` only **loads** the audio and creates a `sound` object with methods like `playAsync`. It **does not play** the audio; to do that, you need to call `sound.playAsync()`.
+
+### no timer, no cleanup then how the useEffect callback not working?
+10 becomes 9: Since secondsRemaining changes, the useEffect callback runs again because it re-runs whenever a dependency (secondsRemaining or isMeditating) changes.
+
+Button Press (isMeditating becomes false): If you press the button at this very moment, isMeditating becomes false.
+
+This triggers a new execution of the useEffect (since isMeditating changed).
+The useEffect callback runs again immediately. Because isMeditating is now false, the return statement is hit, preventing any new setTimeout from being registered.
+SetTimeout for 9 to 8 Still Fires: The setTimeout for secondsRemaining going from 9 to 8 was already scheduled before isMeditating became false. So, the setTimeout will still reduce secondsRemaining to 8.
+
+No New Timer for 8 to 7: When secondsRemaining becomes 8, useEffect will run again because of the state change. However, because isMeditating is still false, the return statement is hit again, preventing a new setTimeout from being created.
