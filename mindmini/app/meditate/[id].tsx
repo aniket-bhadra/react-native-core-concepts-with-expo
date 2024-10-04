@@ -25,6 +25,7 @@ const Meditate = () => {
     let timerId: NodeJS.Timeout;
 
     if (!isMeditating) return;
+    if (!audioSound) return;
     if (secondsRemaining === 0) {
       audioSound?.pauseAsync();
       setIsPlayingAudio(false);
@@ -38,7 +39,7 @@ const Meditate = () => {
     return () => {
       clearTimeout(timerId);
     };
-  }, [secondsRemaining, isMeditating]);
+  }, [secondsRemaining, isMeditating, audioSound]);
 
   useEffect(() => {
     DOM_UNMOUNT = 0;
@@ -66,6 +67,7 @@ const Meditate = () => {
     const status = await sound?.getStatusAsync();
 
     if (status?.isLoaded && !isPlayingAudio) {
+      console.log("playing!!");
       await sound.playAsync();
       setIsPlayingAudio(true);
     } else {
