@@ -9,6 +9,7 @@ import { Audio } from "expo-av";
 import { MEDITATION_DATA, AUDIO_FILES } from "@/constants/MeditationData";
 import AdjustMeditationDuration from "../modal/adjust-meditation-duration";
 import { TimerContext } from "@/context/TimerContext";
+import LottieView from "lottie-react-native";
 
 let DOM_UNMOUNT: number = 0;
 
@@ -113,11 +114,22 @@ const Meditate = () => {
           </Pressable>
 
           <View className="flex-1 justify-center">
-            <View className="mx-auto bg-neutral-200 rounded-full w-44 h-44 justify-center items-center">
-              <Text className="text-4xl text-blue-800 font-rmono">
-                {formattedTimeMinutes}:{formattedTimeSeconds}
-              </Text>
-            </View>
+            {isMeditating && !audioSound ? (
+              <View className="h-[280px] aspect-square mx-auto">
+                <LottieView
+                  source={require("../../assets/Animation - 1728074421194 (1).json")}
+                  autoPlay
+                  loop
+                  style={{ flex: 1 }}
+                />
+              </View>
+            ) : (
+              <View className="mx-auto bg-neutral-200 rounded-full w-44 h-44 justify-center items-center">
+                <Text className="text-4xl text-blue-800 font-rmono">
+                  {formattedTimeMinutes}:{formattedTimeSeconds}
+                </Text>
+              </View>
+            )}
           </View>
           <View className="mb-5">
             <CustomButton
