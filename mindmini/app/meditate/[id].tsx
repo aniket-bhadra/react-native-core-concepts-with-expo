@@ -10,7 +10,7 @@ import { MEDITATION_DATA, AUDIO_FILES } from "@/constants/MeditationData";
 import AdjustMeditationDuration from "../modal/adjust-meditation-duration";
 import { TimerContext } from "@/context/TimerContext";
 
-let backM: number = 0;
+let DOM_UNMOUNT: number = 0;
 
 const Meditate = () => {
   const { id } = useLocalSearchParams();
@@ -26,6 +26,8 @@ const Meditate = () => {
 
     if (!isMeditating) return;
     if (secondsRemaining === 0) {
+      audioSound?.pauseAsync();
+      setIsPlayingAudio(false);
       setIsMeditating(false);
       return;
     }
@@ -38,38 +40,39 @@ const Meditate = () => {
     };
   }, [secondsRemaining, isMeditating]);
 
+  useEffect(() => {
+    DOM_UNMOUNT = 0;
+    return () => {
+      DOM_UNMOUNT++;
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (DOM_UNMOUNT === 0) return;
+      setDuration(10);
+      audioSound?.unloadAsync();
+    };
+  }, [audioSound]);
   const toggleMeditationSessionStatus = async () => {
     if (secondsRemaining === 0) setDuration(10);
     setIsMeditating((prevState) => !prevState);
 
     await toggleSound();
   };
-  useEffect(() => {
-    return () => {
-      console.log("first useEffect");
-      backM = 10;
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (backM !== 10) return;
-
-      setDuration(10);
-      console.log("2nd useEFFect");
-      audioSound?.unloadAsync();
-    };
-  }, [audioSound]);
   const toggleSound = async () => {
     const sound = audioSound ? audioSound : await initializeSound();
+    console.log("inside togglsound");
 
     const status = await sound?.getStatusAsync();
 
     if (status?.isLoaded && !isPlayingAudio) {
       await sound.playAsync();
+      console.log("inside playing");
       setIsPlayingAudio(true);
     } else {
       await sound.pauseAsync();
+      console.log("insdie pausing");
       setIsPlayingAudio(false);
     }
   };
